@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or the data bundle, please cite the paper and this repository."
+type: software
+title: "ENSO2026_MultiyearForecast: code and figure data for multiyear forecasts of ENSO from the strong El Niño of 2026"
+version: 1.1.1
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/nlenssen/ENSO2026_MultiyearForecast"
+authors:
+  - family-names: Lenssen
+    given-names: Nathan
+    orcid: "https://orcid.org/0000-0002-6601-4187"
+abstract: >-
+  Code and figure data for the two figures of a paper on multiyear forecasts of ENSO made from the strong El Niño
+  of 2026 with four methods: model analogs, AI-optimized model analogs, a cyclostationary linear inverse model
+  (CSLIM) and the extended nonlinear recharge oscillator (XRO). The repository holds the code of every step, the
+  documents of the methods, and the data bundle from which both figures and every number behind them are made
+  (figure_inputs/). The code is under the MIT license; the data bundle is under CC BY 4.0, except three files of
+  other people, which are included with their permission (docs/DATA_BUNDLE.md).
+keywords:
+  - ENSO
+  - El Niño
+  - La Niña
+  - multiyear prediction
+  - model analogs
+  - linear inverse model
+  - recharge oscillator

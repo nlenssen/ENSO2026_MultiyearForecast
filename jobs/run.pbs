@@ -1,0 +1,33 @@
+#!/bin/bash
+#PBS -q casper
+#PBS -j oe
+#PBS -m n
+# Generic runner: every step of this repo runs through it as a PBS batch job on casper.  The project code is given to qsub (-A).  Required via qsub -v: TAG (log label), CMD (shell command), and
+# optionally DIR (folder the command runs in; default: this repo), THREADS (default 1) and CONDA_ENV (name or folder of the conda environment; default
+# npl, the NCAR one the paper was made with; environment.yml pins the same versions).  Example:
+#   qsub -A <project code> -N s02 -l select=1:ncpus=1:mem=16GB -l walltime=00:30:00 -o jobs/logs/ \
+#        -v TAG=s02,CMD="python steps/s02_observations.py" jobs/run.pbs
+set -euo pipefail
+if ! command -v module >/dev/null 2>&1; then
+    for f in /etc/profile.d/z00_modules.sh "${MODULESHOME:-/nonexistent}/init/bash"; do
+        if [ -f "$f" ]; then source "$f"; break; fi
+    done
+fi
+module load conda
+conda activate "${CONDA_ENV:-npl}"
+ROOT="${PBS_O_WORKDIR:?submit from the folder of the repository}"
+JOB=${PBS_JOBID%%.*}
+mkdir -p "$ROOT/jobs/logs"
+exec > >(tee -a "$ROOT/jobs/logs/${TAG}_${JOB}.log") 2>&1
+echo "== $(date) job $PBS_JOBID on $(hostname)"
+echo "== $CMD"
+echo "== python: $(command -v python)"
+cd "${DIR:-$ROOT}"
+T=${THREADS:-1}
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=$T MKL_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T
+export PYTHONPATH="$ROOT"
+# The workers of a step are the cores of the job.  (PBS sets NCPUS to the threads per process, 1 here, whatever ncpus was asked for.)
+export NCPUS=$(python -c 'import os; print(len(os.sched_getaffinity(0)))')
+echo "== workers: $NCPUS"
+eval "$CMD"
+echo "== $(date) done"

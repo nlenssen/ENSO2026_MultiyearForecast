@@ -1,0 +1,19 @@
+# The environment the figures and numbers of the paper were made in: the versions of NCAR's `npl` environment
+# of December 2026, in which every step ran.  docs/REPRODUCE.md says what was checked in it.
+name: enso2026
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.11
+  - numpy=1.26.4
+  - scipy=1.16.0
+  - xarray=2025.7.1
+  - netcdf4=1.7.2
+  - pandas=2.3.1
+  - matplotlib-base=3.10.3
+  - bottleneck=1.5.0
+  - cftime=1.6.4
+  - python-dateutil=2.9.0.post0
+  - freetype=2.13.3
+  - libblas=3.9.0=*blis      # the BLAS of npl
+  - poppler                   # not imported: pdftotext, to compare the text of the PDF figures

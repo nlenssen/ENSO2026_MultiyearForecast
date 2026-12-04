@@ -1,0 +1,122 @@
+Numbers behind the two paper figures; written by steps/s13_figures.py on 2026-12-04, code at commit b663306 + uncommitted changes
+start month 10, forecast year 2026, library set expanded; winter 1 = the winter that starts with the forecast
+
+===================== Figure 1 (enso2026/fig1.py) =====================
+layout for PNAS: 4.68 x 2.2 in, font Liberation Sans
+
+(a) ERSSTv5, October 1958-2026; anomaly and size against the 30 years before each year
+   largest: 2026 3.05 K (3.03 sd), 1997 2.48 K (2.47 sd), 2015 2.37 K (2.35 sd), 1982 2.34 K (2.33 sd), 1972 2.23 K (2.21 sd), 1965 2.17 K (2.16 sd), 2023 1.76 K (1.75 sd), 1963 1.45 K (1.45 sd)
+   events of 2 sd or more before 2026: 1965 (2.16 sd), 1972 (2.21 sd), 1982 (2.33 sd), 1997 (2.47 sd), 2015 (2.35 sd); 2026: 3.05 K, 3.03 sd
+(b) NDJ mean (K) of winters 2 and 3 (winter 1 = the El Nino winter; each month is an anomaly from the 30 years before its own year): 1965: -0.10, -0.26; 1972: -1.82, -0.41; 1982: -0.76, -0.97; 1997: -1.56, -1.58; 2015: -0.56, -0.92
+    observed winters 2, 3, 4 after each event (K; La Nina = below -0.5 K; the lower quartile of the observed NDJ means is -0.72 K):
+      1965: -0.10, -0.26,  1.13   La Nina winters in a row from winter 2: 0
+      1972: -1.82, -0.41, -1.42   La Nina winters in a row from winter 2: 1
+      1982: -0.76, -0.97, -0.23   La Nina winters in a row from winter 2: 2
+      1997: -1.56, -1.58, -0.65   La Nina winters in a row from winter 2: 3
+      2015: -0.56, -0.92,  0.89   La Nina winters in a row from winter 2: 2
+    observed La Nina in two winters in a row, winters 1950/51 to 2026/27 (77 winters, 1 not yet observed and counted as not La Nina; winter values as above, each month an anomaly from the 30 years before its own year): La Nina winters 26 of 77; pairs of winters in a row that are both La Nina: 10 of 76 (13.2 %): 1954/55+1955/56, 1970/71+1971/72, 1983/84+1984/85, 1998/99+1999/00, 1999/00+2000/01, 2007/08+2008/09, 2010/11+2011/12, 2016/17+2017/18, 2020/21+2021/22, 2021/22+2022/23; with one fixed climatology in place of the sliding one: 1950-2025: 12 of 76, 1991-2020: 17 of 76
+(c) 42 control runs (expanded), 33135 Octobers; La Nina = below -0.5 K in each run's own kelvin; window +-0.25 sd; every run the same weight (the mean of the runs' own shares, over the runs with a start in the window; 5-95 % from resampling whole runs); shares over all Octobers, the same way: 33 % (winter 2), 10.7 % (winters 2-3), 2.4 % (winters 2-4)
+   size   starts  models   1+ year [5 %, 95 %]     2+ year [5 %, 95 %]     3+ year [5 %, 95 %]
+   1.00    3671      42      38 [ 35,  42]          15 [ 13,  17]         3.1 [ 2.5,  3.7]
+   1.50    2068      42      53 [ 47,  58]          25 [ 21,  28]         5.4 [ 4.0,  6.9]
+   2.00     957      42      63 [ 57,  70]          36 [ 31,  42]         8.0 [ 5.5, 10.8]
+   2.50     360      41      73 [ 65,  81]          49 [ 40,  57]        12.8 [ 8.0, 18.2]
+   3.00     116      24      69 [ 58,  81]          52 [ 40,  65]        21.7 [11.3, 33.4]
+   3.05     113      24      72 [ 61,  82]          55 [ 43,  67]        16.2 [ 7.7, 25.7]   <- the window nearest the size of 2026, 3.03 sd
+   3.50      59      20      78 [ 61,  92]          60 [ 42,  76]        13.6 [ 5.3, 22.9]
+   the windows within 0.25 sd of that one (2.80 to 3.30 sd): 1+ year from 69 to 82 %, 2+ year from 51 to 65 %; the run with most starts in the window of 2026: CM2.1-NMME, 49 of 113
+
+===================== Figure 2 (enso2026/fig2.py) =====================
+layout for PNAS: 7.08 x 3.5 in, font Liberation Sans
+the figure names the start "November 1" (title of (a), x label of (d); "all Nov 1 inits." in the legend of (c)): every method forecasts from the monthly mean state of October, as the NMME forecast initialized with observations to the end of that month
+
+MA: analogs of the state as an anomaly from the 30 years before the start (start 3.05 K); forecast and observed curve moved to 1991-2020: NDJ mean -0.11 and -0.11 K (winters (2, 3)), start month -0.05 K (start 3.00 K)
+2026 forecast, 42 libraries (expanded), 15 analogs each; start 3.03 sd; October starts of 2 sd or more in the control runs: 940 (in the 41 of 42 runs with 5 or more); shaded in (a): winter 2 = 2027/28, winter 3 = 2028/29 (winter 1 = the winter that starts with the forecast)
+  winter 2 (2027/28): NDJ mean -1.17 K, 25-75 % -2.00 to -0.34, 5-95 % -3.10 to  0.81; odds 70 / 22 / 8
+  winter 3 (2028/29): NDJ mean -0.85 K, 25-75 % -1.47 to -0.32, 5-95 % -2.24 to  0.67; odds 68 / 24 / 8
+  MA members: raw (the analogs' own anomalies in each library's kelvin: no rescaling, no start anchor)
+  categories: La Nina below -0.5 K, El Nino above +0.5 K
+
+2026 forecast, AI-optimized model analogs as supplied (nino34_seasonal_month10_obs_fs30ext_pred48.nc): 272 analogs = 34 runs x 8, library kelvin, not rescaled; La Nina / El Nino: below -0.5 K / above +0.5 K
+  members as supplied are anomalies from the 30 years that end with the start; moved to 1991-2020: NDJ mean -0.12 and -0.12 K (winters (2, 3); ORAS5 Nino3.4)
+  winter 2 (2027/28): NDJ mean -1.17 K, 25-75 % -1.92 to -0.39, 5-95 % -2.87 to  0.80; odds 72 / 20 / 8
+  winter 3 (2028/29): NDJ mean -0.54 K, 25-75 % -1.16 to  0.06, 5-95 % -2.01 to  0.99; odds 52 / 34 / 14
+
+2026 forecast, observation-trained CSLIM (fixed baseline, trained 1958-2022; anomalies from 1991-2020), 100000 members; start 3.00 K (2.79 K in the state vector); La Nina / El Nino thresholds -0.50 / 0.50 K (fixed)
+  winter 2 (2027/28): NDJ mean -2.27 K (deterministic; members -2.27), 25-75 % -2.88 to -1.66, 5-95 % -3.76 to -0.78; odds 98 / 2 / 0
+  winter 3 (2028/29): NDJ mean -0.92 K (deterministic; members -0.92), 25-75 % -1.64 to -0.21, 5-95 % -2.64 to  0.81; odds 66 / 26 / 9
+
+2026 forecast, XRO (xro_forecast_2026.nc): 1000 members, monthly values to 48 months from the start, anomalies from 1991-2020; start 2.95 K in the file (3.00 K in ERSSTv5 here); 3-month means to lead 47 (09/2030); La Nina / El Nino thresholds -0.50 / 0.50 K (fixed)
+  winter 2 (2027/28): NDJ mean -1.18 K, 25-75 % -1.59 to -0.80, 5-95 % -2.08 to -0.17; odds 88 / 11 / 1
+  winter 3 (2028/29): NDJ mean -0.74 K, 25-75 % -1.41 to -0.17, 5-95 % -2.19 to  0.97; odds 62 / 29 / 10
+
+2026 forecast, NMME (ONI_OISST_ALLmodels_bystart.nc): start 2026-11 (initialized with observations to the end of October), ONI, anomalies from the lead-dependent climatology of 1991-2020; 5 of 7 models, 84 members (NCAR_CCSM4 10, NCAR_CESM1 10, CanESM5 20, GEM5.2_NEMO 20, CFSv2 24; without a forecast of this start: NASA_GEOS5v2, SPEAR); seasons drawn SON 2026 to ASO 2027 (leads 0 to 11 as the other methods count; the first two hold observed OISSTv2.1 months); mean = the mean of the models' ensemble means, 25-75 % = of the members, every model the same weight; no forecast of winters 2 and 3, no skill shown
+  CFSv2 ends at MJJ 2027: 4 models and 60 members after it
+  SON 2026 (lead  0): mean  3.15 K, 25-75 %  3.08 to  3.21; 5 models, 84 members
+  OND 2026 (lead  1): mean  3.35 K, 25-75 %  3.17 to  3.47; 5 models, 84 members
+  NDJ 2026 (lead  2): mean  3.41 K, 25-75 %  3.07 to  3.55; 5 models, 84 members
+  DJF 2027 (lead  3): mean  3.28 K, 25-75 %  2.88 to  3.55; 5 models, 84 members
+  JFM 2027 (lead  4): mean  2.91 K, 25-75 %  2.48 to  3.27; 5 models, 84 members
+  FMA 2027 (lead  5): mean  2.41 K, 25-75 %  1.94 to  2.72; 5 models, 84 members
+  MAM 2027 (lead  6): mean  1.94 K, 25-75 %  1.58 to  2.23; 5 models, 84 members
+  AMJ 2027 (lead  7): mean  1.46 K, 25-75 %  1.20 to  1.73; 5 models, 84 members
+  MJJ 2027 (lead  8): mean  0.95 K, 25-75 %  0.62 to  1.34; 5 models, 84 members
+  JJA 2027 (lead  9): mean  0.52 K, 25-75 %  0.09 to  0.87; 4 models, 60 members
+  JAS 2027 (lead 10): mean  0.20 K, 25-75 % -0.15 to  0.55; 4 models, 60 members
+  ASO 2027 (lead 11): mean  0.05 K, 25-75 % -0.37 to  0.41; 4 models, 60 members
+  the models' ensemble means in the last seasons (JAS 2027, ASO 2027): NCAR_CCSM4 0.46 0.28; NCAR_CESM1 0.10 -0.21; CanESM5 0.23 0.06; GEM5.2_NEMO 0.02 0.08
+
+La Nina in both winters (2, 3) (the share of members below -0.5 K in both; drawn in the bars of winter 3): MA 49 %, AI-MA 39 %, CSLIM 64 %, XRO 56 %
+
+MMM, the combined bar of (b) (the mean of the methods' shares, every method the same weight: MA 0.250, AI-MA 0.250, CSLIM 0.250, XRO 0.250): odds (La Nina / neutral / El Nino, %) winter 2 82.0 / 13.8 / 4.2; winter 3 61.7 / 28.2 / 10.1; La Nina in both winters 51.6
+  sampling range of the MMM bar: every method's members drawn again with replacement, each method at its own size (MA 630, AI-MA 272, CSLIM 100000, XRO 1000), every method the same weight; 100000 resamples, seed 20261203; share, standard deviation, [5 %, 95 %], [2.5 %, 97.5 %] (%); the spread of ensembles of these sizes with independent members, not the differences between the methods
+    La Nina winter 2          82.0, sd 0.86, [80.6, 83.4], [80.3, 83.7]
+    La Nina winter 3          61.7, sd 0.97, [60.1, 63.3], [59.8, 63.6]
+    La Nina in both winters   51.6, sd 0.97, [50.0, 53.2], [49.7, 53.5]
+    El Nino winter 2           4.2, sd 0.50, [3.4, 5.1], [3.3, 5.2]
+    El Nino winter 3          10.1, sd 0.64, [9.1, 11.2], [8.9, 11.4]
+
+Panel (c), cross-model skill: starts of 2 sd or more of Toride's 8 validation runs (MA: 133 starts, AI-MA: 133 starts, CSLIM: 133 starts, XRO: 133 starts, MMM: 133 starts); MSESS and RPSS against the climatology of each validation run, winters (2, 3), value [5 %, 95 %]; the MSESS is not drawn; each method forecasts from the same 33 library runs of other models (AI-MA: its analogs come from those runs, its networks were trained on K. Toride's 34 library runs, the 33 and NorESM1-F)
+  MA     MSESS 0.41 [0.33, 0.48] / 0.24 [0.14, 0.32]   (15 analogs from each of the 33 library runs)
+  MA     RPSS  0.38 [0.30, 0.45] / 0.19 [0.13, 0.25]   (15 analogs from each of the 33 library runs)
+  AI-MA  MSESS 0.40 [0.29, 0.50] / 0.22 [0.13, 0.31]   (his members from the same 33 runs, 8 per run; his networks were trained on all 34 of his library runs)
+  AI-MA  RPSS  0.40 [0.30, 0.49] / 0.18 [0.12, 0.24]   (his members from the same 33 runs, 8 per run; his networks were trained on all 34 of his library runs)
+  CSLIM  MSESS 0.36 [0.28, 0.43] / 0.17 [0.12, 0.23]   (the mean of the single-run CSLIMs of the 33 runs)
+  CSLIM  RPSS  0.32 [0.26, 0.38] / 0.12 [0.09, 0.15]   (the mean of the single-run CSLIMs of the 33 runs)
+  XRO    MSESS 0.41 [0.35, 0.49] / 0.18 [0.12, 0.25]   (the mean of the single-run XROs of the 33 runs)
+  XRO    RPSS  0.41 [0.34, 0.49] / 0.15 [0.10, 0.19]   (the mean of the single-run XROs of the 33 runs)
+  MMM    MSESS 0.44 [0.37, 0.51] / 0.22 [0.13, 0.30]   (the mean of the four methods' forecast means and odds, start by start, every method the same weight)
+  MMM    RPSS  0.41 [0.34, 0.48] / 0.17 [0.11, 0.22]   (the mean of the four methods' forecast means and odds, start by start, every method the same weight)
+  the same scores over every October start of the validation runs (5606 starts), the same forecasts; the RPSS is drawn in (c) as a dash of the method's color ("all Nov 1 inits." in the legend), without its range; the MSESS is not drawn
+  MA     MSESS 0.13 [0.12, 0.15] / 0.07 [0.06, 0.07]
+  MA     RPSS  0.08 [0.07, 0.09] / 0.03 [0.02, 0.04]
+  AI-MA  MSESS 0.19 [0.17, 0.21] / 0.05 [0.04, 0.07]
+  AI-MA  RPSS  0.13 [0.11, 0.14] / 0.03 [0.02, 0.04]
+  CSLIM  MSESS 0.15 [0.14, 0.17] / 0.04 [0.03, 0.04]
+  CSLIM  RPSS  0.09 [0.08, 0.10] / 0.01 [0.00, 0.02]
+  XRO    MSESS 0.18 [0.16, 0.19] / 0.04 [0.04, 0.05]
+  XRO    RPSS  0.12 [0.11, 0.13] / 0.02 [0.01, 0.02]
+  MMM    MSESS 0.22 [0.21, 0.23] / 0.06 [0.05, 0.07]
+  MMM    RPSS  0.13 [0.12, 0.14] / 0.03 [0.02, 0.03]
+
+Panel (d): observed October starts of 2 sd or more, 1965, 1972, 1982, 1997, 2015; NDJ of winters (2, 3); observed (K) [-0.1  -1.82 -0.76 -1.56 -0.56] / [-0.26 -0.41 -0.97 -1.58 -0.92]; observed values: each month is an anomaly from the 30 years before its own year, not before the start year
+  AI-MA: his members are moved from his climatology (1958-1987 for the starts before 1987, then the 30 years that end with the start) to the 30 years before the start, by the difference of the two climatologies of observed Nino3.4 (ERSSTv5): 1965: +0.38 K, 1972: +0.36 K, 1982: +0.14 K, 1997: +0.00 K, 2015: +0.02 K (NDJ, the same in winters (2, 3))
+  MA     mean (K) [-0.6  -0.8  -0.71 -1.12 -0.83] / [-0.43 -0.52 -0.55 -0.71 -0.61]; observed within 25-75 % 4 / 4 of 5
+  AI-MA  mean (K) [-0.4  -0.56 -0.86 -1.29 -1.09] / [ 0.06 -0.04 -0.3  -0.58 -0.42]; observed within 25-75 % 4 / 3 of 5
+  CSLIM  mean (K) [-0.76 -0.9  -0.56 -2.07 -1.32] / [ 0.26  0.   -0.57 -0.36 -0.31]; observed within 25-75 % 2 / 4 of 5
+  XRO    mean (K) [-0.67 -0.78 -0.52 -0.85 -0.64] / [-0.28 -0.4  -0.36 -0.22 -0.74]; observed within 25-75 % 2 / 3 of 5
+  MA     25-75 % (K), winter 2: -1.37 to 0.12, -1.65 to -0.05, -1.57 to 0.07, -1.91 to -0.35, -1.68 to -0.04; winter 3: -1.02 to 0.09, -1.09 to 0.04, -1.18 to 0.04, -1.33 to -0.18, -1.22 to -0.07
+  AI-MA  25-75 % (K), winter 2: -1.20 to 0.35, -1.32 to 0.10, -1.60 to -0.17, -1.96 to -0.61, -1.71 to -0.40; winter 3: -0.43 to 0.56, -0.63 to 0.46, -0.87 to 0.31, -1.11 to 0.05, -1.02 to 0.18
+  CSLIM  25-75 % (K), winter 2: -1.39 to -0.14, -1.48 to -0.33, -1.15 to -0.02, -2.66 to -1.47, -1.90 to -0.77; winter 3: -0.52 to 1.01, -0.70 to 0.71, -1.32 to 0.19, -1.05 to 0.30, -1.00 to 0.42
+  XRO    25-75 % (K), winter 2: -1.19 to -0.26, -1.26 to -0.40, -1.09 to -0.05, -1.40 to -0.37, -1.26 to -0.16; winter 3: -0.95 to 0.22, -1.02 to 0.11, -0.94 to 0.17, -0.88 to 0.36, -1.31 to -0.25
+  the start of 2026 on the band (the forecast of (a) and (b), anomalies from 1991-2020; no observed value): mean and 25-75 % (K), winters (2, 3)
+  MA     -1.17 (-2.00 to -0.34) / -0.85 (-1.47 to -0.32)
+  AI-MA  -1.17 (-1.92 to -0.39) / -0.54 (-1.16 to 0.06)
+  CSLIM  -2.27 (-2.88 to -1.66) / -0.92 (-1.64 to -0.21)
+  XRO    -1.18 (-1.59 to -0.80) / -0.74 (-1.41 to -0.17)
+  for the text, not drawn (the five observed starts, winters (2, 3); enso2026/observed_starts.py): RPSS at -0.5 / +0.5 K; forecast mean of the right sign; most likely category = the one that followed; observed within 25-75 %
+  MA     RPSS 0.62 / 0.50; right sign 5 / 5; right category 4 / 3; within 25-75 % 4 / 4
+  AI-MA  RPSS 0.71 / 0.44; right sign 5 / 4; right category 4 / 5; within 25-75 % 4 / 3
+  CSLIM  RPSS 0.70 / 0.35; right sign 5 / 3; right category 4 / 4; within 25-75 % 2 / 4
+  XRO    RPSS 0.63 / 0.41; right sign 5 / 5; right category 4 / 3; within 25-75 % 2 / 3
+  "La Nina every time": RPSS 0.61 / 0.10; right sign 5 / 5; right category 4 / 3

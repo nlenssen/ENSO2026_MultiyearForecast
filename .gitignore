@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+jobs/logs/
+# products of the whole chain, if it is run with DATA left as the folder of the repository
+/oras5/
+/obs/
+/library/
+/ma/
+/model_world/
+/cslim/
+/xro/
+/cross_model/
