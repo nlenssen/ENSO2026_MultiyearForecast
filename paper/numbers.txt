@@ -1,4 +1,4 @@
-Numbers behind the two paper figures; written by steps/s13_figures.py on 2026-12-04, code at commit b663306 + uncommitted changes
+Numbers behind the two paper figures; written by steps/s13_figures.py on 2026-12-04, code at commit cd42e92
 start month 10, forecast year 2026, library set expanded; winter 1 = the winter that starts with the forecast
 
 ===================== Figure 1 (enso2026/fig1.py) =====================
