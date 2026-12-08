@@ -13,10 +13,6 @@ Code and figure data behind the two figures of the paper on multiyear forecasts 
 The repository reproduces `paper/fig1_context.{png,pdf}`, `paper/fig2_forecast.{png,pdf}` and every number of
 `paper/numbers.txt` exactly.
 
-![Figure 1](paper/fig1_context.png)
-
-![Figure 2](paper/fig2_forecast.png)
-
 ## Two ways to reproduce
 
 | | Needs | Makes |
